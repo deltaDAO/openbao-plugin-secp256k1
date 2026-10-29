@@ -1,4 +1,6 @@
 // Copyright © 2020 Kaleido
+// Modifications copyright © 2026 deltaDAO: reduced to key generation and digest signing,
+// ported to the OpenBao SDK. See CHANGELOG.md.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -16,57 +18,42 @@ package backend
 
 import (
 	"context"
-	"fmt"
-	"github.com/hashicorp/vault/sdk/framework"
-	"github.com/hashicorp/vault/sdk/logical"
+
+	"github.com/openbao/openbao/sdk/v2/framework"
+	"github.com/openbao/openbao/sdk/v2/logical"
 )
 
-// Factory returns the backend
+const backendHelp = `
+The secp256k1 secrets engine generates secp256k1 keys inside OpenBao and signs 32-byte
+digests with them. Private keys are never returned, and keys cannot be imported or
+exported: there is no API for either.
+`
+
+// Factory returns the backend.
 func Factory(ctx context.Context, conf *logical.BackendConfig) (logical.Backend, error) {
-	b, err := Backend(conf.Config)
-	if err != nil {
-		return nil, err
-	}
+	b := Backend()
 	if err := b.Setup(ctx, conf); err != nil {
 		return nil, err
 	}
 	return b, nil
 }
 
-// Backend returns the backend
-func Backend(configMap map[string]string) (*backend, error) {
+// Backend returns the backend.
+func Backend() *backend {
 	var b backend
 	b.Backend = &framework.Backend{
-		Help: "",
-		Paths: framework.PathAppend(
-			paths(&b),
-		),
+		Help:  backendHelp,
+		Paths: paths(&b),
 		PathsSpecial: &logical.Paths{
-			SealWrapStorage: []string{
-				"accounts/",
-			},
+			// Seal-wrapped where the seal supports it (HSM/KMS seals).
+			SealWrapStorage: []string{keysPrefix},
 		},
 		Secrets:     []*framework.Secret{},
 		BackendType: logical.TypeLogical,
 	}
-
-	b.rsaProvider = NewRsaPgpProvider()
-
-	return &b, nil
+	return &b
 }
 
-// backend implements the Backend for this plugin
 type backend struct {
 	*framework.Backend
-	rsaProvider RsaProvider
-}
-
-func (b *backend) pathExistenceCheck(ctx context.Context, req *logical.Request, data *framework.FieldData) (bool, error) {
-	out, err := req.Storage.Get(ctx, req.Path)
-	if err != nil {
-		b.Logger().Error("Path existence check failed", err)
-		return false, fmt.Errorf("existence check failed: %v", err)
-	}
-
-	return out != nil, nil
 }

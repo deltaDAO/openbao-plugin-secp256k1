@@ -1,0 +1,13 @@
+openbao-plugin-secp256k1
+Copyright 2026 deltaDAO
+
+This product is a modified version of vault-plugin-secp256k1
+(https://github.com/pelipas/vault-plugin-secp256k1), itself based on
+vault-plugin-secrets-ethsign (https://github.com/kaleido-io/vault-plugin-secrets-ethsign),
+Copyright 2020 Kaleido, licensed under the Apache License, Version 2.0.
+The modifications are described in CHANGELOG.md.
+
+The compiled plugin includes third-party Go modules under their own licenses
+(MIT, BSD, ISC, Apache-2.0 and MPL-2.0); see THIRD_PARTY_NOTICES.md. The MPL-2.0 modules
+(OpenBao API/SDK, go-kms-wrapping and HashiCorp libraries) are used unmodified; their
+source code is available at the module paths and versions listed there.
