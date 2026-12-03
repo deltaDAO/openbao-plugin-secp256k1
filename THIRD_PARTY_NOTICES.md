@@ -13,7 +13,7 @@ source is the module at the listed version (also in `vendor/`).
 | `github.com/decred/dcrd/dcrec/secp256k1/v4` | v4.4.1 | ISC |
 | `github.com/evanphx/json-patch/v5` | v5.9.11 | BSD-style |
 | `github.com/fatih/color` | v1.19.0 | MIT |
-| `github.com/go-jose/go-jose/v4` | v4.1.4 | Apache-2.0 |
+| `github.com/go-jose/go-jose/v4` | v4.1.6 | Apache-2.0 |
 | `github.com/go-viper/mapstructure/v2` | v2.5.0 | MIT |
 | `github.com/golang/protobuf` | v1.5.4 | BSD-style |
 | `github.com/golang/snappy` | v0.0.4 | BSD-style |
@@ -49,7 +49,7 @@ source is the module at the listed version (also in `vendor/`).
 | `github.com/ryanuber/go-glob` | v1.0.0 | MIT |
 | `github.com/stretchr/testify` | v1.11.1 | MIT |
 | `golang.org/x/crypto` | v0.58.0 | BSD-style |
-| `golang.org/x/net` | v0.60.0 | BSD-style |
+| `golang.org/x/net` | v0.62.0 | BSD-style |
 | `golang.org/x/sys` | v0.49.0 | BSD-style |
 | `golang.org/x/text` | v0.43.0 | BSD-style |
 | `golang.org/x/time` | v0.15.0 | BSD-style |

@@ -21,6 +21,12 @@ deltaDAO. Not backwards compatible with the upstream plugin.
 - The transaction-building `sign` endpoint (legacy/EIP-155 transactions).
 - Bitcoin and TRON address types, and with them go-ethereum, btcd and the OKX wallet SDK.
 
+**Security:**
+- `github.com/go-jose/go-jose/v4` v4.1.4 → v4.1.6 (CVE-2026-116587). Compiled in via the
+  `openbao/api/v2` client; not on the key-handling or signing path.
+- `golang.org/x/net` v0.60.0 → v0.62.0 (CVE-2026-78661). The affected package is not
+  vendored, so the binary was not exposed; bumped to keep dependency scanners clean.
+
 **Fixed (upstream issues):**
 - An import with a malformed key logged the raw key input.
 - A key-generation error was ignored.
