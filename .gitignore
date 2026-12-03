@@ -1,4 +1,26 @@
-dist/
+# Build output (anchored: an unanchored "secp256k1" would also hide vendor/.../secp256k1)
+/dist/
+/secp256k1
 *.test
 coverage.txt
-secp256k1
+*.out
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.hcl.local
+*.token
+vault-token
+.bao-token
+
+# Editor, OS and local tooling
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/
+CLAUDE.local.md
